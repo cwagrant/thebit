@@ -96,6 +96,23 @@ With `TUNNEL_DOMAIN` set in thebit's `.env`, a controller's invite page shows an
 
 The tunnel password is the invite link's own token, checked by thebit each time someone logs in to the tunnel server, so replacing or revoking the link also cuts off the tunnel login.
 
+### Ship of Harkinian controller
+
+The `soh` controller changes Link's tunic colors in [Ship of Harkinian](https://github.com/HarbourMasters/Shipwright). SoH's remote feature ("Sail") doesn't host anything itself: the game connects out over plain TCP (not a WebSocket), so thebit listens and waits for it. Create a controller of kind `soh` (the port defaults to 43384). Then in SoH open **Network > Sail**, set Host to the address of the machine running thebit and Port to the controller's port, and click **Enable**. The controller shows `connecting` until the game connects, then `connected`.
+
+Its actions live under `tunics.kokiri`, `tunics.goron`, `tunics.zora` and `tunics.all`:
+
+- `setColor` takes a `color` hex code (`#1E691B`, `1E691B` or `#1E6`)
+- `resetColor` goes back to the game's original tunic color (it also turns off any custom color set in SoH's own cosmetics editor)
+
+A manual listener's Remote Control page shows a color picker and a hex box for each one. From a listener rule:
+
+```js
+return { controller: "SoH", action: "setColor", path: "tunics.all", color: "#ff00ff" }
+```
+
+Behind the scenes it sends console commands, which SoH also saves to its config, e.g. `set gCosmetics.Link.KokiriTunic.Value #FF00FFFF` then `set gCosmetics.Link.KokiriTunic.Changed 1`.
+
 ### Development
 
 When developing you can use `npm run dev` to run with nodemon to automatically

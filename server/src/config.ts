@@ -75,7 +75,10 @@ class Config {
   }
 
   private get defaultControllers() {
-    return { "obs": "./controllers/obs_controller.js" };
+    return {
+      "obs": "./controllers/obs_controller.js",
+      "soh": "./controllers/soh_controller.js"
+    };
   }
 
   get listenerPlugins() {
