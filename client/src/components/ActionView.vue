@@ -2,6 +2,7 @@
   import { inject } from 'vue';
   import type { Action } from '@/action';
   import { isOptionsAction, isPropAction, sendActionKey } from '@/action';
+  import ColorInput from './ColorInput.vue';
 
   const props = defineProps<{
     action: Action,
@@ -75,6 +76,7 @@
       <template v-for="(propType, name) in props.action.props" :key="name">
         <input type="text" :name="name" class="column input ml-2 is-medium" v-if="propType=='string'" required>
         <input type="text" :name="name" class="column input ml-2 is-medium" pattern="-?\d+(\.\d+)?" v-else-if="propType=='number'" required>
+        <ColorInput :name="String(name)" v-else-if="propType=='color'" />
       </template>
     </form>
   </template>
